@@ -1,0 +1,19 @@
+header:
+  version: 21
+  includes:
+    - kas/base.yml
+    - kas/features/riscv64-multilib.yml
+    - kas/machines/mocha-cva6cheri.yml
+
+repos:
+  meta-cheri:
+      layers:
+        meta-cheri-bsp:
+
+target: mocha-u-boot-image
+
+local_conf_header:
+
+  wks-u-boot-image: |
+    WKS_FILE = "u-boot-image.wks.in"
+    IMAGE_FSTYPES = "wic"

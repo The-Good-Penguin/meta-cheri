@@ -1,10 +1,9 @@
 header:
-  version: 16
+  version: 21
   includes:
     - kas/base.yml
-    - kas/riscv64-multilib.yml
-
-machine: cva6cheri
+    - kas/features/riscv64-multilib.yml
+    - kas/machines/qemu-riscv64.yml
 
 repos:
   meta-cheri:
@@ -12,4 +11,5 @@ repos:
         meta-cheri-bsp:
         meta-cheri-distro:
 
+distro: cheri
 target: core-image-minimal

@@ -1,0 +1,10 @@
+header:
+  version: 21
+
+machine: qemuriscv64cheri
+
+local_conf_header:
+
+  lowrisc-repos: |
+
+    LLVMVERSION = "19.0.0"

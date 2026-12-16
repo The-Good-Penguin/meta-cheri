@@ -1,5 +1,5 @@
 header:
-  version: 16
+  version: 21
 
 machine: unset
 
@@ -32,6 +32,8 @@ local_conf_header:
 
     # for python3 in integer mode
     SKIP_RECIPE[python3] = ""
+
+    NON_MULTILIB_RECIPES:append = " opensbi u-boot"
 
   multilib_install: |
     IMAGE_INSTALL:append = " \

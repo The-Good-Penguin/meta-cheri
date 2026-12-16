@@ -1,7 +1,7 @@
 header:
   version: 21
 
-distro: cheri
+machine: unset
 
 defaults:
   repos:
@@ -38,8 +38,3 @@ repos:
     branch: master
     url: https://github.com/kraj/meta-clang.git
     commit: bd49e0622770941600e52d005c2944f7ede912b0
-
-machine: unset
-
-target:
-  - core-image-minimal
