@@ -1,5 +1,7 @@
 require arch-riscv-cheri.inc
 
+require codasip-cheri.inc
+
 TUNEVALID[riscv64cheri] = "Enable 64-bit RISC-V with CHERI extension"
 
 TUNEVALID[codasip-lux] = "Enable 64-bit RISC-V with Codasip Lux extensions (excluding CHERI)"
