@@ -1,0 +1,4 @@
+bootloader --ptable gpt
+
+part --source rawcopy --fstype=none --sourceparams="file=fw_payload.bin" --part-name opensbi --align 1024
+part --source rawcopy --sourceparams="file=u-boot.bin" --part-name u-boot --align 1024
