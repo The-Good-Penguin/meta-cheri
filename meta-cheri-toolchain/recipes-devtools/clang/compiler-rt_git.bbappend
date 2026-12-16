@@ -25,9 +25,10 @@ COMPILER_RT:class-target:toolchain-clang = "-nostdlib"
 OECMAKE_SOURCEPATH = "${S}/compiler-rt"
 
 # Because we are skipping the top level configuration, need to override
-# some default values
+# some default values, however we do not want to override the default install
+# paths as for multilib meta-clang build fails as they made assumptions and hardcode
+# the path
 EXTRA_OECMAKE:append = " \
-    -DCOMPILER_RT_INSTALL_PATH=${libdir}/clang/${MAJOR_VER} \
     -DCOMPILER_RT_BUILTINS_HIDE_SYMBOLS=off \
 "
 
@@ -57,6 +58,7 @@ PROVIDES:append:class-target = "\
 # code is linked with -nostdlib to avoid needing libc.
 # So for now only enable it for musl (i.e. poky) builds.
 EXTRA_OECMAKE:append:libc-musl = " -DCOMPILER_RT_BUILD_STANDALONE_LIBATOMIC=ON"
+EXTRA_OECMAKE:append:class-target = " -DCOMPILER_RT_LIBATOMIC_LINK_FLAGS=-Wl,-z,undefs"
 
 COMPATIBLE_HOST = "${HOST_SYS}"
 

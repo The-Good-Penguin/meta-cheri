@@ -1,5 +1,7 @@
 require common-cheri.inc
 
+DEPENDS:remove:class-target = "gcc-runtime"
+
 # Undo meta-clang's multilib install:append path and stick it all in ${libdir}
 do_install:append () {
 
