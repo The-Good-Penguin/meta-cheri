@@ -3,19 +3,17 @@ name: main
 on:
   push:
     branches:
-      - codasip-scarthgap
+      - scarthgap
   pull_request:
     types: [review_requested, edited, synchronize]
 
   workflow_dispatch:
 
 jobs:
-   qemu-riscv64-cheri-minimal-multilib:
-      runs-on: the-capable-hub-aws-ci
+   cva6cheri-mocha-multilib-image:
+      runs-on: [tgp-aws]
       env:
          BUILD_DIR: ${{github.workspace}}/volatile/${{ github.job }}
-      container:
-        image: capablehub/cheri-yocto:latest
 
       steps:
          - name: Setup
@@ -32,7 +30,7 @@ jobs:
          - name: Build kas
            run: |
             cd $BUILD_DIR
-            kas build kas/qemu-riscv64-codasip-distro-multilib.yml
+            kas build kas/cva6cheri-mocha-multilib-image.yml
 
          - name: Upload build logs on failure
            if: failure()
@@ -47,9 +45,9 @@ jobs:
            with:
               name: artifacts_${{ github.job }}
               path: |
-                 ${{env.BUILD_DIR}}/build/tmp-musl/deploy/images/qemuriscv64cheri/core-image-minimal-qemuriscv64cheri.rootfs.ext4
-                 ${{env.BUILD_DIR}}/build/tmp-musl/deploy/images/qemuriscv64cheri/fw_dynamic.bin
-                 ${{env.BUILD_DIR}}/build/tmp-musl/deploy/images/qemuriscv64cheri/Image
+                 ${{env.BUILD_DIR}}/build/tmp-musl/deploy/images/mochacva6chericheri/core-image-minimal-mochacva6chericheri.rootfs.ext4
+                 ${{env.BUILD_DIR}}/build/tmp-musl/deploy/images/mochacva6chericheri/fw_dynamic.bin
+                 ${{env.BUILD_DIR}}/build/tmp-musl/deploy/images/mochacva6chericheri/Image
 
    # check if non-multilib still builds
    qemu-riscv64-cheri-minimal:
@@ -74,7 +72,7 @@ jobs:
          - name: Build kas
            run: |
             cd $BUILD_DIR
-            kas build kas/qemu-riscv64-codasip-distro.yml
+            kas build kas/qemu-riscv64-distro-image.yml
 
          - name: Upload build logs on failure
            if: failure()
