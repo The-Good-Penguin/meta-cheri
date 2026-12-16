@@ -1,0 +1,59 @@
+header:
+  version: 21
+
+machine: mochacva6cheri
+
+repos:
+
+  meta-clang:
+    path: layers/meta-clang
+    branch: scarthgap-clang20
+    url: https://github.com/kraj/meta-clang.git
+    commit: 407541071937acb1f7135a6c890ba4e56554d839
+
+local_conf_header:
+
+  isa-0.9.10-repos: |
+
+    LLVMVERSION = "20.0.0"
+
+    META_CHERI_LINUX_REPO = "github.com/pzalewski-thegoodpenguin/linux.git"
+    META_CHERI_LINUX_BRANCH = "mocha-devel"
+    META_CHERI_LINUX_PROTOCOL = "https"
+
+    META_CHERI_LTP_REPO = "github.com/CHERI-Alliance/ltp.git"
+    META_CHERI_LTP_BRANCH = "master"
+    META_CHERI_LTP_PROTOCOL = "https"
+
+    META_CHERI_OPENSBI_REPO = "github.com/lowRISC/opensbi.git"
+    META_CHERI_OPENSBI_BRANCH = "mocha-devel-uart16550"
+    META_CHERI_OPENSBI_PROTOCOL = "https"
+
+    META_CHERI_QEMU_REPO = "github.com/Capabilities-Limited/cheri-alliance-qemu.git"
+    META_CHERI_QEMU_BRANCH = "user/qwattash/rvfi-fixes-0910"
+    META_CHERI_QEMU_PROTOCOL = "https"
+
+    META_CHERI_U_BOOT_REPO = "github.com/Capabilities-Limited/u-boot.git"
+    META_CHERI_U_BOOT_BRANCH = "capltd-rvy-2026.10"
+    META_CHERI_U_BOOT_PROTOCOL = "https"
+
+    META_CHERI_LLVM_PROJECT_REPO = "github.com/Capabilities-Limited/cheri-alliance-llvm-project.git"
+    META_CHERI_LLVM_PROJECT_BRANCH = "rvy-0910-wip"
+    META_CHERI_LLVM_PROJECT_PROTOCOL = "https"
+    META_CHERI_LLVM_PROJECT_SRCREV = "457ae0c4c4a969882b0c26004920d8bfe51cc395"
+
+    META_CHERI_MUSL_REPO = "github.com/CHERI-Alliance/musl.git"
+    META_CHERI_MUSL_BRANCH = "codasip-cheri-riscv"
+    META_CHERI_MUSL_PROTOCOL = "https"
+
+    META_CHERI_BUSYBOX_REPO = "github.com/CHERI-Alliance/busybox.git"
+    META_CHERI_BUSYBOX_BRANCH = "codasip-cheri-riscv-1_36_1"
+    META_CHERI_BUSYBOX_PROTOCOL = "https"
+
+    META_CHERI_GDB_REPO = "github.com/Capabilities-Limited/cheri-alliance-gdb.git"
+    META_CHERI_GDB_BRANCH = "rvy-0910-wip"
+    META_CHERI_GDB_PROTOCOL = "https"
+
+    META_CHERI_OPENOCD_REPO = "github.com/Capabilities-Limited/openocd.git"
+    META_CHERI_OPENOCD_BRANCH = "cva6-rvy-0910"
+    META_CHERI_OPENOCD_PROTOCOL = "https"
