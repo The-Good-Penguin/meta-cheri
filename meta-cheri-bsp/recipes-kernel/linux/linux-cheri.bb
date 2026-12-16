@@ -33,7 +33,7 @@ KCONFIG_MODE="--alldefconfig"
 
 KBUILD_DEFCONFIG ?= "qemu_riscv64cheripc_defconfig"
 
-COMPATIBLE_MACHINE = "^qemu.*cheri$"
+COMPATIBLE_MACHINE = "^(qemu.*cheri|cva6cheri|mochacva6cheri)$"
 
 # Keep kernel_configcheck task happy when it calls symbol_why.py
 CLANG_FLAGS:toolchain-clang = "-fintegrated-as"
@@ -49,5 +49,3 @@ KERNEL_FEATURES:remove = "features/debug/printk.scc"
 KERNEL_FEATURES:remove = "features/kernel-sample/kernel-sample.scc"
 KERNEL_FEATURES:remove = "features/taskstats/taskstats.scc"
 KERNEL_FEATURES:remove = "cfg/fs/vfat.scc"
-
-COMPATIBLE_MACHINE:cva6cheri = "^(cva6cheri)"
