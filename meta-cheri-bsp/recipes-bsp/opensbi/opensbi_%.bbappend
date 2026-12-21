@@ -5,7 +5,7 @@ COMPATIBLE_MACHINE = "^(qemu.*cheri|cva6cheri|mochacva6cheri)$"
 DEPENDS += "dtc-native"
 
 ERROR_QA:remove = "version-going-backwards"
-SRCREV = "5b98077941bba097db75ba5e316d422e315ad244"
+SRCREV = "${META_CHERI_OPENSBI_SRCREV}"
 
 SRC_URI = " \
     git://${META_CHERI_OPENSBI_REPO};protocol=${META_CHERI_OPENSBI_PROTOCOL};branch=${META_CHERI_OPENSBI_BRANCH} \
