@@ -28,6 +28,7 @@ local_conf_header:
     META_CHERI_OPENSBI_REPO = "github.com/lowRISC/opensbi.git"
     META_CHERI_OPENSBI_BRANCH = "mocha-devel-uart16550"
     META_CHERI_OPENSBI_PROTOCOL = "https"
+    META_CHERI_OPENSBI_SRCREV = "5b98077941bba097db75ba5e316d422e315ad244"
 
     META_CHERI_QEMU_REPO = "github.com/Capabilities-Limited/cheri-alliance-qemu.git"
     META_CHERI_QEMU_BRANCH = "user/qwattash/rvfi-fixes-0910"
