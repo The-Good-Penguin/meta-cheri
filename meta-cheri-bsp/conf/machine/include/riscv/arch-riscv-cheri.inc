@@ -1,6 +1,6 @@
 # RISC-V Architecture with CHERI extension definition
 
-RISCV_MARCH_BASE = "rv64imafdc"
+RISCV_MARCH_BASE = "rv64ymafdc"
 
 RISCV_MARCH_ZEXTS = ""
 RISCV_MARCH_ZEXTS:append = "${@bb.utils.contains('TUNE_FEATURES', 'riscv64cheri', \
